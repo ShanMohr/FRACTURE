@@ -1,0 +1,14 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# dependencies & logs (none are needed, these are just guards)
+node_modules/
+npm-debug.log*
+
+# local environment / secrets
+.env
+.env.*
