@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FRACTURE · Interactive projection mapping in the browser · Shannon Mohr</title>
+  <meta name="description" content="FRACTURE is an interactive projection-mapping experiment: a virtual projector throws generative GLSL light onto a 3D facade, steered by cursor, hand gestures and sound.">
+  <meta name="author" content="Shannon Mohr">
+  <meta name="theme-color" content="#050608">
+  <meta property="og:title" content="FRACTURE · Architecture becomes a canvas">
+  <meta property="og:description" content="Interactive projection mapping in the browser: Three.js, WebGL2, GLSL, MediaPipe Hands and the Web Audio API.">
+  <meta property="og:image" content="docs/media/hero.jpg">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23050608'/><path d='M7 25V8l9-3 9 3v17' fill='none' stroke='%23ff4fd8' stroke-width='2.4'/><path d='M12 25V13M20 25V13' stroke='%2300ffc8' stroke-width='2.4'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600&display=swap">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #050608; color: #eef0f4; font: 300 15px/1.5 'Lexend', system-ui, sans-serif; }
+    a { color: inherit; }
+    .bar {
+      position: absolute; inset: 0 0 auto 0; z-index: 5;
+      display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+      padding: 18px max(5vw, 20px);
+    }
+    .bar .me { font-weight: 600; text-decoration: none; letter-spacing: .01em; }
+    .bar nav { margin-left: auto; display: flex; gap: 6px; flex-wrap: wrap; }
+    .bar nav a {
+      display: inline-flex; align-items: center; min-height: 40px; padding: 0 14px;
+      border-radius: 999px; text-decoration: none; font-size: 13px;
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.14); transition: background .2s, color .2s;
+    }
+    .bar nav a:hover, .bar nav a:focus-visible { background: #eef0f4; color: #050608; }
+    :focus-visible { outline: 2px solid #ff4fd8; outline-offset: 3px; }
+    footer {
+      border-top: 1px solid rgba(255,255,255,.1); padding: 28px max(5vw, 20px) 40px;
+      display: flex; flex-wrap: wrap; gap: 8px 24px; color: #9aa0ad; font-size: 13px;
+    }
+    footer a { color: #eef0f4; }
+    noscript p { padding: 140px 24px; text-align: center; }
+  </style>
+</head>
+<body>
+  <header class="bar">
+    <a class="me" href="https://www.mohrthancreative.com">Shannon Mohr</a>
+    <nav aria-label="Project links">
+      <a href="https://www.mohrthancreative.com/fracture">Case study ↗</a>
+      <a href="https://github.com/ShanMohr/FRACTURE">Source on GitHub ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <mtc-fracture></mtc-fracture>
+    <noscript><p>FRACTURE is a real-time WebGL piece and needs JavaScript.</p></noscript>
+  </main>
+
+  <footer>
+    <span>FRACTURE · Creative coding / 001</span>
+    <span>Shannon Mohr, Product Designer &amp; Creative Technologist</span>
+    <a href="https://www.mohrthancreative.com">mohrthancreative.com</a>
+    <a href="https://www.linkedin.com/in/shannon-mohr/">LinkedIn</a>
+  </footer>
+
+  <!-- The same custom element that runs on mohrthancreative.com/fracture. No build step needed. -->
+  <script src="src/mtc-fracture.js" defer></script>
+</body>
+</html>
